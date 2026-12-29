@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Materiel;
+use App\Entity\Categorie;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -30,6 +31,29 @@ class MaterielRepository extends ServiceEntityRepository
 //            ->getResult()
 //        ;
 //    }
+    public function findByFiltres(?Categorie $categorie, ?string $etat, ?string $motCle): array
+    {
+        $qb = $this->createQueryBuilder('m')
+            ->innerJoin('m.categorie', 'c')->addSelect('c')
+            ->orderBy('m.nom', 'ASC');
+
+        if ($categorie) {
+            $qb->andWhere('m.categorie = :categorie')
+                ->setParameter('categorie', $categorie);
+        }
+
+        if ($etat) {
+            $qb->andWhere('m.etat = :etat')
+                ->setParameter('etat', $etat);
+        }
+
+        if ($motCle) {
+            $qb->andWhere('m.nom LIKE :motCle OR m.reference LIKE :motCle')
+                ->setParameter('motCle', '%'.$motCle.'%');
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 
 //    public function findOneBySomeField($value): ?Materiel
 //    {

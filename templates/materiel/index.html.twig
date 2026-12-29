@@ -5,6 +5,17 @@
 {% block body %}
     <h1>Matériels</h1>
 
+        {{ form_start(form, { attr: { class: 'row align-items-end' } }) }}
+        <div class="col-md-4">{{ form_row(form.motCle) }}</div>
+        <div class="col-md-3">{{ form_row(form.categorie) }}</div>
+        <div class="col-md-2">{{ form_row(form.etat) }}</div>
+        <div class="col-md-3 mb-3">
+            <button class="btn btn-primary">Filtrer</button>
+            <a class="btn btn-outline-secondary" href="{{ path('materiel_index') }}">Effacer</a>
+        </div>
+        
+    {{ form_end(form) }}
+
     {% if materiels is empty %}
         <div class="alert alert-info">Aucun matériel à afficher.</div>
     {% else %}

@@ -30,7 +30,17 @@ class CategorieRepository extends ServiceEntityRepository
 //            ->getResult()
 //        ;
 //    }
-
+     public function findAvecNombreMateriels(): array
+    {
+        // leftJoin garde les catégories vides, avec un nombre égal à 0
+        return $this->createQueryBuilder('c')
+            ->select('c AS categorie', 'COUNT(m.id) AS nombre')
+            ->leftJoin('c.materiels', 'm')
+            ->groupBy('c.id')
+            ->orderBy('c.libelle', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 //    public function findOneBySomeField($value): ?Categorie
 //    {
 //        return $this->createQueryBuilder('c')
