@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ materiel.nom }} | PrêtTech{% endblock %}
+
+{% block body %}
+    <h1>{{ materiel.nom }}</h1>
+    <p>Référence : {{ materiel.reference }}</p>
+    <p>Catégorie : {{ materiel.categorie.libelle }}</p>
+    <p>État : {{ include('materiel/_etat.html.twig', { etat: materiel.etat }) }}</p>
+    <a class="btn btn-outline-secondary" href="{{ path('materiel_index') }}">Retour à la liste</a>
+{% endblock %}

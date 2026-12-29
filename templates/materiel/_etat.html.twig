@@ -1,0 +1,2 @@
+{% set couleurs = { en_service: 'success', en_reparation: 'warning', hors_service: 'danger' } %}
+<span class="badge text-bg-{{ couleurs[etat] }}">{{ etat|replace({'_': ' '}) }}</span>
