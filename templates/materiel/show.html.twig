@@ -8,4 +8,9 @@
     <p>Catégorie : {{ materiel.categorie.libelle }}</p>
     <p>État : {{ include('materiel/_etat.html.twig', { etat: materiel.etat }) }}</p>
     <a class="btn btn-outline-secondary" href="{{ path('materiel_index') }}">Retour à la liste</a>
+        <a class="btn btn-primary" href="{{ path('materiel_edit', { id: materiel.id }) }}">Modifier</a>
+    <form class="d-inline" method="post" action="{{ path('materiel_delete', { id: materiel.id }) }}" onsubmit="return confirm('Supprimer ce matériel ?')">
+        <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ materiel.id) }}">
+        <button class="btn btn-danger">Supprimer</button>
+    </form>
 {% endblock %}

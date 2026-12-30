@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>Matériels</h1>
+        <p><a class="btn btn-success" href="{{ path('materiel_new') }}">Ajouter un matériel</a></p>
 
         {{ form_start(form, { attr: { class: 'row align-items-end' } }) }}
         <div class="col-md-4">{{ form_row(form.motCle) }}</div>
@@ -13,7 +14,7 @@
             <button class="btn btn-primary">Filtrer</button>
             <a class="btn btn-outline-secondary" href="{{ path('materiel_index') }}">Effacer</a>
         </div>
-        
+
     {{ form_end(form) }}
 
     {% if materiels is empty %}

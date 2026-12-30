@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 use App\Repository\EmpruntRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -92,6 +93,33 @@ class Emprunt
     public function getDateRetour(): ?\DateTime
     {
         return $this->dateRetour;
+    }
+
+        public function estRendu(): bool
+    {
+        return null !== $this->dateRetour;
+    }
+
+    #[Assert\Callback]
+    public function verifierDisponibilite(ExecutionContextInterface $context): void
+    {
+        if (null === $this->materiel || $this->estRendu()) {
+            return;
+        }
+
+        if ('en_service' !== $this->materiel->getEtat()) {
+            $context->buildViolation('Ce matériel est en réparation ou hors service.')
+                ->atPath('materiel')
+                ->addViolation();
+        }
+
+        foreach ($this->materiel->getEmprunts() as $emprunt) {
+            if ($emprunt !== $this && !$emprunt->estRendu()) {
+                $context->buildViolation('Ce matériel est déjà emprunté et n\'a pas été rendu.')
+                    ->atPath('materiel')
+                    ->addViolation();
+            }
+        }
     }
 
     public function setDateRetour(?\DateTime $dateRetour): static
